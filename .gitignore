@@ -7,6 +7,10 @@ tests/out/
 
 # 依赖 jar（按 README「自己编译」一节自行准备）
 lib/*.jar
+*/lib/*.jar
+*/shaded/
+*/build/
+*/dist/
 shaded/
 
 # 服务器运行时数据
