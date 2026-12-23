@@ -1,16 +1,18 @@
-# PlayerInsight v2.3.0 — 详细玩家行为记录插件
+# PlayerInsight v2.4.1 — 详细玩家行为记录插件
 
 [English](README.md) | [中文](README.zh-CN.md)
 
 记录服务器里每位玩家的行为，并把记录整理成**人看得懂、AI 也能直接读**的报告。
 
-同一套功能做成三个互不相同的构建：
+同一套功能做成多个互不相同的构建（当前维护 26.4.1；26.3 / 26.4 保留为历史构建，仍可编译使用）：
 
 | 构建 | 目标平台 | 字节码 | 产物 |
 | --- | --- | --- | --- |
 | `1.12.2/` | Paper / Spigot 1.12.2 | Java 8 | `dist/PlayerInsight-2.3.0-1.12.2.jar` |
 | `1.21.11/` | Paper 1.21.x | Java 21 | `dist/PlayerInsight-2.3.0-1.21.11.jar` |
 | `26.3/` | Paper 26.3（最低 Java 25） | Java 25 | `dist/PlayerInsight-2.3.0-26.3.jar` |
+| `26.4/` | Paper 26.4（最低 Java 25） | Java 25 | `dist/PlayerInsight-2.4.0-26.4.jar` |
+| `26.4.1/` | Paper 26.4.1（最低 Java 25） | Java 25 | `dist/PlayerInsight-2.4.1-26.4.1.jar` |
 
 报告只输出 Markdown；某天/某月没有任何玩家记录时不会生成文件（见第四节）。
 Veinminer 这类连锁挖矿插件会逐块记录（见第 3.1 节）。
@@ -19,7 +21,7 @@ Veinminer 这类连锁挖矿插件会逐块记录（见第 3.1 节）。
 只有版本相关的地方不同：聊天事件（1.12.2 用 `AsyncPlayerChatEvent`，1.21.11 与 26.3 用 `AsyncChatEvent` + Adventure）、
 方块状态字符串（data 值 vs 方块状态）、玩家延迟/客户端品牌、服务器原生统计项名、游泳/激流状态。
 
-26.3 与 1.21.11 的源码逐字相同，只有 `Compat.java`、`plugin.yml`（`api-version: '26.3'`）和构建脚本不同；
+26.3 与 1.21.11 的源码逐字相同，只有 `Compat.java`、`plugin.yml`（`api-version: '26.3'`）和构建脚本不同；26.4 / 26.4.1 同理，只多出 `Compat.java` 的版本串与 `api-version`（`'26.4'` / `'26.4.1'`）差异；
 区别只在于 26.3 用 Paper 26.3 的 API（Adventure 5.x）和 Java 25 字节码，所以 26.3 的 jar 只能装进
 26.3 及更新的服务端，1.21.11 的 jar 则装不进 26.3。
 
@@ -184,6 +186,7 @@ plugins/PlayerInsight/
 cd 1.12.2 ; .\build.ps1      # 需要 JDK 11（--release 8）
 cd 1.21.11 ; .\build.ps1     # 需要 JDK 21（--release 21）
 cd 26.3 ; .\build.ps1        # 需要 JDK 25（--release 25），找不到 jdk-25 时可用 PI_JDK 指定
+cd 26.4.1 ; .\build.ps1      # 需要 JDK 25（--release 25）
 ```
 
 依赖（已随项目提供，放在各版本的 `lib/`）：
@@ -192,6 +195,7 @@ cd 26.3 ; .\build.ps1        # 需要 JDK 25（--release 25），找不到 jdk-2
 - 1.21.11：`paper-api-1.21.11.jar`、`adventure-api/key/text-serializer-plain`、`examination-api`、`bungeecord-chat-1.21.jar`
 - 26.3：`paper-api-26.3.jar`（Paper 26.3 起 API 改成带构建号的版本，如 `26.3.build.241-stable`）、
   `adventure-api/key/text-serializer-plain` 5.2.0、`annotations-26.0.2`、`guava-33.6.0-jre`、`bungeecord-chat-1.21.jar`
+- 26.4 / 26.4.1：依赖同 26.3，只是 `paper-api` 换成对应版本的 jar（`paper-api-26.4.jar` / `paper-api-26.4.1.jar`，对应 `26.4.build.58-alpha` / `26.4.1.build.85-alpha`）。
 - `shaded/`：已重定位的 Gson（`com.playerinsight.lib.gson`），打包进 jar，避免与其它插件冲突。
 
 一键重建三版并做一致性回放：`tests\build-all.ps1`（会先同步共享源码，再做完整性守卫，
