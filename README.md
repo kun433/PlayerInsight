@@ -1,11 +1,11 @@
-# PlayerInsight v2.4.1 — Detailed Player Activity Logging Plugin
+# PlayerInsight v2.4.2 — Detailed Player Activity Logging Plugin
 
 [English](README.md) | [中文](README.zh-CN.md)
 
 Records what every player does on your server and turns those records into reports that are
 **readable by humans and directly consumable by AI**.
 
-The same feature set is built as several artifacts (26.4.1 is the current target; 26.3 / 26.4 are kept as historical builds that still compile and run):
+The same feature set is built as several artifacts. **`universal/` is the current build: one jar that loads on Paper 26.3 and 26.4.1** (26.4 also works); `26.3/`, `26.4/` and `26.4.1/` are per-version historical builds that still compile and run:
 
 | Build | Target platform | Bytecode | Artifact |
 | --- | --- | --- | --- |
@@ -14,6 +14,7 @@ The same feature set is built as several artifacts (26.4.1 is the current target
 | `26.3/` | Paper 26.3 (Java 25 minimum) | Java 25 | `dist/PlayerInsight-2.3.0-26.3.jar` |
 | `26.4/` | Paper 26.4 (Java 25 minimum) | Java 25 | `dist/PlayerInsight-2.4.0-26.4.jar` |
 | `26.4.1/` | Paper 26.4.1 (Java 25 minimum) | Java 25 | `dist/PlayerInsight-2.4.1-26.4.1.jar` |
+| `universal/` | **Paper 26.3 / 26.4 / 26.4.1 (one jar)** | Java 25 | `dist/PlayerInsight-2.4.2-universal.jar` |
 
 Reports are Markdown only; a day or month in which no player left any record produces no file at all
 (see section 4). Chain-mining plugins such as Veinminer are recorded block by block (see section 3.1).
@@ -201,6 +202,7 @@ cd 1.12.2 ; .\build.ps1      # requires JDK 11 (--release 8)
 cd 1.21.11 ; .\build.ps1     # requires JDK 21 (--release 21)
 cd 26.3 ; .\build.ps1        # requires JDK 25 (--release 25); set PI_JDK if jdk-25 is not under Program Files\Java
 cd 26.4.1 ; .\build.ps1      # requires JDK 25 (--release 25)
+cd universal ; .\build.ps1   # universal jar (one for 26.3 / 26.4 / 26.4.1)
 ```
 
 Dependencies (shipped with the project, under each version's `lib/`):
@@ -211,6 +213,7 @@ Dependencies (shipped with the project, under each version's `lib/`):
   `26.3.build.241-stable`), `adventure-api/key/text-serializer-plain` 5.2.0, `annotations-26.0.2`,
   `guava-33.6.0-jre`, `bungeecord-chat-1.21.jar`
 - 26.4 / 26.4.1: same dependencies as 26.3, with the `paper-api` jar matching the server version (`paper-api-26.4.jar` / `paper-api-26.4.1.jar`, i.e. `26.4.build.58-alpha` / `26.4.1.build.85-alpha`).
+- `universal/`: same dependencies as 26.3 (`paper-api-26.3.jar`; compiled against the 26.3 API).
 - `shaded/`: relocated Gson (`com.playerinsight.lib.gson`), packaged into the jar so it cannot conflict with other plugins.
 
 `tests\build-all.ps1` rebuilds all three artifacts and runs the consistency replay: it syncs the shared
